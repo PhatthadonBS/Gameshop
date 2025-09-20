@@ -1,0 +1,30 @@
+<div class="container absolute top-[5rem] left-[30rem] w-[30rem] h-[40rem] bg-zinc-200/30 shadow-md rounded-lg flex flex-col justify-start items-center">
+    <div class="flex flex-col justify-around items-center w-2/3  h-40 mb-9 ">
+        <img src="./../../assets/images/garena.png" alt="garena logo" class="w-[150px] h-[3rem] mb-10 mt-5">
+        <span class="text-xl font-bold">ศูนย์เติมเงินอย่างเป็นทางการ</span>
+        <span class="text-lg">เข้าสู่ระบบสมาชิก</span>
+    </div>
+
+    <div class=" w-2/3  h-fit ">
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="flex flex-col justify-start items-center pt-9 pb-9 ">
+            @if(loginForm.invalid){
+                <mat-hint class="text-red-500 text-lg text-center" >
+                {{ loginError }}
+                </mat-hint>
+            }
+            <mat-form-field appearance="outline" class="w-full">
+                <mat-label>อีเมล</mat-label>
+                <input type="email" matInput formControlName="email" >
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="w-full mb-11">
+                <mat-label>รหัสผ่าน</mat-label>
+                <input type="password" matInput formControlName="password" >
+            </mat-form-field>
+
+            <button type="submit" class="w-full bg-orange-300 rounded-lg h-11 mb-5">เข้าสู่ระบบ</button>
+            <button routerLink="/register" type="button" class="w-full bg-orange-300 rounded-lg h-11 mb-5">สมัครสมาชิก</button>
+            <button routerLink="/home" type="button" class="w-full bg-orange-300 rounded-lg h-11 mb-5">กลับสู่หน้าหลัก</button>
+        </form>
+    </div>
+
+</div>

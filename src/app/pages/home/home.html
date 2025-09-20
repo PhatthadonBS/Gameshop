@@ -1,0 +1,11 @@
+<div class="container absolute w-screen h-fit flex flex-col justify-around items-center top-[5rem] left-0 ">
+    <span class="text-2xl font-bold mb-3 mt-6">เกมแนะนำ</span>
+    <div class="flex justify-around items-center  h-[20rem]">
+        @for(gd of gamesData; track gd.id){ 
+            <div class="bg-slate-300 w-[15rem] h-[18rem] ml-10 rounded-[40px]">
+                <img src="{{gd.image}}" alt="" class="mb-2">
+                <span class="text-lg font-bold pl-7">{{gd.name}}</span>
+            </div>
+        }
+    </div>
+</div>

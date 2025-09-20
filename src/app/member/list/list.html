@@ -1,0 +1,34 @@
+<div class="container absolute w-screen h-fit flex flex-col justify-around items-center top-[5rem] left-0 ">
+    <span class="text-2xl font-bold mb-3 mt-6">เกมแนะนำ, สวัสดีคุณ {{userData?.fullname}}</span>
+    <div class="flex justify-around items-center  h-[20rem]">
+        @for(gd of gamesData; track gd.id){ 
+            <div class="bg-slate-300 w-[15rem] h-[18rem] ml-10 rounded-[40px]">
+                <a routerLink="/member/list/{{gd.id}}" class="cursor-pointer">
+                    <img src="{{gd.image}}" alt="" class="mb-2">
+                    <span class="text-lg font-bold pl-7">{{gd.name}}</span>
+                </a>
+            </div>
+        }
+    </div>
+    <div class="w-[20rem] h-fit  flex flex-col justify-start items-center mb-11 mt-10">
+        <div class="mb-8">
+            <img src="./../../../{{gamesData2?.image}}" alt="" class="mb-6">
+            <span class="text-center mb-6">{{gamesData2?.details}}</span>
+        </div>
+        <div class="flex flex-col justify-start items-center">
+            <form [formGroup]="buyForm" (ngSubmit)="onSubmit()">
+                <mat-form-field appearance="outline" class="w-full">
+                    <mat-label>ID ผู้ใช้</mat-label>
+                    <input type="text" matInput formControlName="id" class="w-full">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="w-full">   
+                    <mat-label>จำนวนเงิน</mat-label>
+                    <input type="text" matInput formControlName="money">
+                </mat-form-field>
+                <button type="submit" class="bg-orange-500 w-full h-14 rounded-lg" >เติมเงินด่วน</button>
+            </form>
+        </div>
+    </div>
+</div>
+
